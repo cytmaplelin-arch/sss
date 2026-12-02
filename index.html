@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="卡夾">
+<script>try{var __v=+localStorage.getItem("wallet_font_scale");if(__v>=90&&__v<=150)document.documentElement.style.fontSize=(16*__v/100)+"px"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -37,13 +38,13 @@
   .app { position: relative; max-width: 480px; height: 100vh; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
   .header { flex: none; padding: calc(var(--sat) + 14px) 20px 10px; background: linear-gradient(180deg, #13131e 0%, transparent 100%); }
   .title-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-  .title { font-size: 24px; font-weight: bold; }
-  .count { font-size: 12px; color: var(--text3); }
-  .search { width: 100%; padding: 11px 14px; background: var(--surface); border: 1px solid var(--surface2); border-radius: 10px; color: var(--text); font-size: 16px; font-family: inherit; -webkit-appearance: none; appearance: none; }
+  .title { font-size: 1.5rem; font-weight: bold; }
+  .count { font-size: 0.75rem; color: var(--text3); }
+  .search { width: 100%; padding: 11px 14px; background: var(--surface); border: 1px solid var(--surface2); border-radius: 10px; color: var(--text); font-size: max(16px, 1rem); font-family: inherit; -webkit-appearance: none; appearance: none; }
   .search:focus, .form-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
   .tabs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--surface2); background: var(--surface); color: var(--text2); font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .tab { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--surface2); background: var(--surface); color: var(--text2); font-size: 0.8125rem; cursor: pointer; white-space: nowrap; }
   .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
   .content { flex: 1; overflow-y: auto; padding: 8px 20px 120px; -webkit-overflow-scrolling: touch; }
@@ -52,60 +53,61 @@
   .cards { display: flex; flex-direction: column; gap: 12px; }
   .card { background: var(--surface); border: 1px solid var(--surface2); border-left: 4px solid var(--c, var(--accent)); border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; }
   .card:active { background: var(--surface2); }
-  .card-icon { font-size: 26px; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--surface2); background: color-mix(in srgb, var(--c, var(--accent)) 18%, transparent); }
+  .card-icon { font-size: 1.625rem; width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--surface2); background: color-mix(in srgb, var(--c, var(--accent)) 18%, transparent); }
   .card-info { flex: 1; min-width: 0; }
-  .card-name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .card-meta { font-size: 12px; color: var(--text2); margin-top: 4px; }
-  .badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+  .card-name { font-weight: 600; font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+  .card-meta { font-size: 0.75rem; color: var(--text2); margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .card-meta .badge { margin-left: 0; }
+  .badge { display: inline-block; font-size: 0.625rem; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
   .badge.expired { background: rgba(240,117,117,.15); color: var(--danger); }
   .badge.soon { background: rgba(239,159,39,.15); color: var(--warn); }
   .badge.ok { background: rgba(93,202,165,.15); color: var(--success); }
   .card-actions { display: flex; gap: 6px; }
-  .btn-icon { background: var(--surface2); border: none; color: var(--text); cursor: pointer; width: 36px; height: 36px; border-radius: 8px; font-size: 14px; }
+  .btn-icon { background: var(--surface2); border: none; color: var(--text); cursor: pointer; width: 2.25rem; height: 2.25rem; border-radius: 8px; font-size: 0.875rem; }
   .btn-icon.on { background: rgba(239,159,39,.2); }
-  .empty { text-align: center; padding: 48px 20px; color: var(--text3); line-height: 1.8; font-size: 14px; }
+  .empty { text-align: center; padding: 48px 20px; color: var(--text3); line-height: 1.8; font-size: 0.875rem; }
 
-  .banner { margin: 8px 0 12px; padding: 12px 14px; background: rgba(239,159,39,.12); border: 1px solid rgba(239,159,39,.35); border-radius: 10px; font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+  .banner { margin: 8px 0 12px; padding: 12px 14px; background: rgba(239,159,39,.12); border: 1px solid rgba(239,159,39,.35); border-radius: 10px; font-size: 0.8125rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
   .banner span { flex: 1; line-height: 1.5; }
-  .banner button { background: var(--warn); color: #1a1205; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .banner button { background: var(--warn); color: #1a1205; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 0.8125rem; cursor: pointer; }
 
-  .fab { position: absolute; right: 20px; bottom: calc(64px + var(--sab) + 16px); width: 56px; height: 56px; border-radius: 50%; background: var(--accent); border: none; color: #fff; font-size: 26px; cursor: pointer; box-shadow: 0 4px 12px rgba(124,110,247,.4); z-index: 5; }
+  .fab { position: absolute; right: 20px; bottom: calc(64px + var(--sab) + 16px); width: 56px; height: 56px; border-radius: 50%; background: var(--accent); border: none; color: #fff; font-size: 1.625rem; cursor: pointer; box-shadow: 0 4px 12px rgba(124,110,247,.4); z-index: 5; }
   .bottom-nav { flex: none; background: var(--bg); border-top: 1px solid var(--surface2); display: flex; padding-bottom: var(--sab); }
-  .nav-item { position: relative; flex: 1; padding: 10px 0 8px; text-align: center; cursor: pointer; color: var(--text2); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .nav-item .ni { font-size: 18px; }
+  .nav-item { position: relative; flex: 1; padding: 10px 0 8px; text-align: center; cursor: pointer; color: var(--text2); font-size: 0.6875rem; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .nav-item .ni { font-size: 1.125rem; }
   .nav-item.active { color: var(--accent2); }
-  .nav-badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; line-height: 16px; }
+  .nav-badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 0.625rem; line-height: 16px; }
 
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; z-index: 100; align-items: flex-end; justify-content: center; }
   .modal.show { display: flex; }
   .modal-box { background: var(--surface); width: 100%; max-width: 480px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 24px 20px calc(24px + var(--sab)); }
-  .modal-title { font-size: 18px; font-weight: bold; margin-bottom: 20px; }
+  .modal-title { font-size: 1.125rem; font-weight: bold; margin-bottom: 20px; }
   .form-group { margin-bottom: 16px; }
-  .form-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; display: block; }
-  .form-input { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--surface2); border-radius: 10px; color: var(--text); font-size: 16px; font-family: inherit; }
+  .form-label { font-size: 0.75rem; color: var(--text2); margin-bottom: 6px; display: block; }
+  .form-input { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--surface2); border-radius: 10px; color: var(--text); font-size: max(16px, 1rem); font-family: inherit; }
   textarea.form-input { resize: vertical; min-height: 72px; }
-  .hint { font-size: 12px; color: var(--warn); margin-top: 6px; line-height: 1.5; }
+  .hint { font-size: 0.75rem; color: var(--warn); margin-top: 6px; line-height: 1.5; }
   .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .type-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--surface2); background: var(--bg); color: var(--text2); cursor: pointer; font-size: 14px; }
+  .type-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--surface2); background: var(--bg); color: var(--text2); cursor: pointer; font-size: 0.875rem; }
   .type-btn.on { border-color: var(--accent); background: rgba(124,110,247,.12); color: var(--accent2); }
   .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
   .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
   .swatch.on { border-color: #fff; box-shadow: 0 0 0 2px var(--surface); }
   .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .imgbox { position: relative; aspect-ratio: 1.6; border: 1px dashed var(--text3); border-radius: 10px; display: grid; place-items: center; color: var(--text2); font-size: 13px; cursor: pointer; overflow: hidden; background: var(--bg); }
+  .imgbox { position: relative; aspect-ratio: 1.6; border: 1px dashed var(--text3); border-radius: 10px; display: grid; place-items: center; color: var(--text2); font-size: 0.8125rem; cursor: pointer; overflow: hidden; background: var(--bg); }
   .imgbox img { width: 100%; height: 100%; object-fit: cover; }
   .imgbox .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; }
-  .btn-primary { width: 100%; padding: 13px; background: var(--accent); border: none; color: #fff; font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer; margin-top: 12px; }
+  .btn-primary { width: 100%; padding: 13px; background: var(--accent); border: none; color: #fff; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer; margin-top: 12px; }
   .btn-primary.ghost { background: var(--surface2); color: var(--text2); margin-top: 8px; }
   .btn-primary.danger { background: transparent; color: var(--danger); border: 1px solid rgba(240,117,117,.4); margin-top: 8px; }
-  .btn-primary.sm { padding: 10px; font-size: 14px; margin-top: 10px; }
+  .btn-primary.sm { padding: 10px; font-size: 0.875rem; margin-top: 10px; }
 
   .sheet-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .d-name { font-size: 18px; font-weight: 700; word-break: break-word; }
+  .d-name { font-size: 1.125rem; font-weight: 700; word-break: break-word; }
   .row { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--surface2); }
-  .row .k { width: 56px; flex: none; font-size: 12px; color: var(--text2); }
-  .row .v { flex: 1; min-width: 0; word-break: break-all; white-space: pre-wrap; font-size: 15px; }
-  .chip { background: var(--surface2); border: none; color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; flex: none; }
+  .row .k { width: 56px; flex: none; font-size: 0.75rem; color: var(--text2); }
+  .row .v { flex: 1; min-width: 0; word-break: break-all; white-space: pre-wrap; font-size: 0.9375rem; }
+  .chip { background: var(--surface2); border: none; color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; flex: none; }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .photos img { width: 100%; border-radius: 10px; cursor: zoom-in; display: block; }
 
@@ -119,35 +121,64 @@
   .qr { width: min(78vw, 360px); }
   .qr svg { width: 100%; height: auto; display: block; border-radius: 8px; }
   .scan-row { display: flex; gap: 8px; margin-top: 8px; }
-  .scan-row .chip { flex: 1; padding: 11px 10px; font-size: 14px; }
+  .scan-row .chip { flex: 1; padding: 11px 10px; font-size: 0.875rem; }
   #scanner { position: fixed; inset: 0; z-index: 250; background: #000; display: none; flex-direction: column; align-items: center; }
   #scanner.show { display: flex; }
-  .scan-top { width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 14px) 20px 14px; color: #fff; font-size: 15px; }
+  .scan-top { width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--sat) + 14px) 20px 14px; color: #fff; font-size: 0.9375rem; }
   #scan-view { position: relative; width: 100%; max-width: 480px; flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   #scan-view video { width: 100%; height: 100%; object-fit: cover; }
   .scan-frame { position: absolute; left: 8%; right: 8%; top: 50%; height: 32%; transform: translateY(-50%); border: 2px solid var(--accent2); border-radius: 12px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.5); pointer-events: none; }
-  .scan-hint { color: #bbb; font-size: 13px; padding: 16px 20px calc(var(--sab) + 20px); text-align: center; }
-  .bc-name { font-size: 18px; font-weight: 700; }
-  .bc-num { font-size: 22px; letter-spacing: 2px; font-variant-numeric: tabular-nums; word-break: break-all; text-align: center; }
-  .bc-hint { font-size: 12px; color: #777; }
+  .scan-hint { color: #bbb; font-size: 0.8125rem; padding: 16px 20px calc(var(--sab) + 20px); text-align: center; }
+  #cardview { position: fixed; inset: 0; z-index: 200; display: none; overflow-y: auto; background: radial-gradient(120% 80% at 50% 0%, #1f2535 0%, #0f0f13 70%); }
+  #cardview.show { display: block; }
+  .cv-inner { max-width: 480px; min-height: 100%; margin: 0 auto; padding: calc(var(--sat) + 24px) 20px calc(var(--sab) + 28px); display: flex; flex-direction: column; gap: 16px; }
+  .cv-toggle { display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-size: 0.9375rem; font-weight: 600; }
+  .switch { position: relative; width: 52px; height: 32px; flex: none; border: none; border-radius: 16px; background: #3a3a50; cursor: pointer; transition: background .2s; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; }
+  .switch.on { background: #34c759; }
+  .switch.on::after { transform: translateX(20px); }
+  .cv-card { background: #fff; color: #111; border-radius: 22px; padding: 18px 20px 18px; }
+  .cv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .cv-logo { width: 3.875rem; height: 2.5rem; flex: none; border-radius: 8px; object-fit: cover; display: grid; place-items: center; font-size: 1.375rem; }
+  .cv-name { flex: 1; min-width: 0; font-size: 1.25rem; font-weight: 500; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-edit { flex: none; border: 1px solid #888; background: #fff; color: #111; border-radius: 10px; padding: 8px 14px; font-size: 0.9375rem; cursor: pointer; }
+  .cv-card .bc { max-width: none; }
+  .cv-card .bc svg { height: 120px; }
+  .cv-card .qr { width: min(62vw, 250px); margin: 0 auto; }
+  .cv-num { text-align: center; font-size: 1.25rem; letter-spacing: 1px; margin-top: 10px; word-break: break-all; }
+  .cv-ctitle { text-align: center; font-size: 1.0625rem; font-weight: 600; margin-bottom: 12px; }
+  .cv-carrier .bc { width: 80%; margin: 0 auto; }
+  .cv-carrier .bc svg { height: 100px; }
+  .cv-carrier .cv-num { font-size: 1.125rem; color: #555; }
+  .cv-empty { text-align: center; color: #555; font-size: 0.875rem; line-height: 1.7; }
+  .cv-empty button { margin-top: 10px; border: 1px solid #888; background: #fff; color: #111; border-radius: 10px; padding: 8px 16px; font-size: 0.875rem; cursor: pointer; }
+  .cv-bottom { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: auto; padding-top: 12px; }
+  .cv-round { width: 60px; height: 60px; border-radius: 50%; border: none; background: rgba(255,255,255,.22); color: #fff; font-size: 1.75rem; cursor: pointer; }
+  .cv-round.small { width: 44px; height: 44px; font-size: 1.125rem; }
+  .bc-name { font-size: 1.125rem; font-weight: 700; }
+  .bc-num { font-size: 1.375rem; letter-spacing: 2px; font-variant-numeric: tabular-nums; word-break: break-all; text-align: center; }
+  .bc-hint { font-size: 0.75rem; color: #777; }
 
   .log { border-top: 1px solid var(--surface2); padding: 10px 0; }
   .log:first-of-type { border-top: none; }
-  .log summary { cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  .log summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
   .log summary::-webkit-details-marker { display: none; }
-  .log summary small { color: var(--text3); font-weight: 400; font-size: 12px; }
-  .log ul { margin: 8px 0 0 18px; font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .log summary small { color: var(--text3); font-weight: 400; font-size: 0.75rem; }
+  .log ul { margin: 8px 0 0 18px; font-size: 0.8125rem; color: var(--text2); line-height: 1.7; }
+  .fs-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .fs-row input[type=range] { flex: 1; accent-color: var(--accent); height: 28px; }
+  .fs-preview { margin-top: 10px; padding: 10px 12px; background: var(--bg); border-radius: 8px; line-height: 1.6; }
   .set-box { padding: 14px; background: var(--surface); border-radius: 12px; margin-bottom: 12px; }
   .set-title { font-weight: 600; }
-  .set-desc { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.6; }
+  .set-desc { font-size: 0.75rem; color: var(--text2); margin-top: 4px; line-height: 1.6; }
 
   #lock { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; }
   #lock.show { display: flex; }
-  #lock .big { font-size: 44px; }
-  #lock input { width: 200px; text-align: center; letter-spacing: 10px; font-size: 24px; }
-  #lock-msg { min-height: 20px; font-size: 13px; color: var(--danger); }
+  #lock .big { font-size: 2.75rem; }
+  #lock input { width: 200px; text-align: center; letter-spacing: 10px; font-size: 1.5rem; }
+  #lock-msg { min-height: 20px; font-size: 0.8125rem; color: var(--danger); }
 
-  #toast { position: fixed; left: 50%; bottom: calc(var(--sab) + 90px); transform: translateX(-50%) translateY(10px); background: #2d2d48; color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 400; max-width: 88vw; text-align: center; }
+  #toast { position: fixed; left: 50%; bottom: calc(var(--sab) + 90px); transform: translateX(-50%) translateY(10px); background: #2d2d48; color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 0.8125rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 400; max-width: 88vw; text-align: center; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 </style>
@@ -234,6 +265,9 @@
 <!-- 通用底部面板（詳細、PIN、還原） -->
 <div class="modal" id="sheet"><div class="modal-box" id="sheet-body"></div></div>
 
+<!-- 會員卡檢視 -->
+<div id="cardview"></div>
+
 <!-- 條碼 / 照片全螢幕檢視 -->
 <div class="viewer" id="viewer" data-act="closeviewer"></div>
 
@@ -269,12 +303,15 @@ const TYPES = [
   { key: 'other',  label: '其他',   icon: '📋', color: '#e879b9' },
 ];
 const COLORS = ['#7c6ef7', '#5dcaa5', '#4da3ff', '#ef9f27', '#e879b9', '#f07575'];
-const LS = { BACKUP: 'wallet_last_backup', PIN: 'wallet_pin' };
+const LS = { BACKUP: 'wallet_last_backup', PIN: 'wallet_pin', CARRIER: 'wallet_carrier', SHOWCARRIER: 'wallet_show_carrier' };
+const CARRIER_RE = /^\/[0-9A-Z+\-.]{7}$/;
 const SENSITIVE = ['credit', 'id'];
 
 // 版本與更新日誌（每次改版時在最上面新增一筆，並更新 APP_VERSION）
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.5.0';
 const CHANGELOG = [
+  { v: '2.5.0', date: '2026-11-28', items: ['設定新增「字體大小」，可用滑桿在 90%～150% 之間調整，即時預覽並自動記住', '輸入框文字維持至少 16px，避免 iPhone 點選輸入框時畫面自動放大'] },
+  { v: '2.4.0', date: '2026-11-21', items: ['會員卡點開後改成新的全螢幕畫面：右上角有編輯鈕，上方可同步顯示手機載具條碼', '設定新增「手機載具」，可建立、更改、移除，也能用導入圖片或掃描輸入', '載具條碼使用 Code 39，備份檔會一併保存載具', '會員卡畫面左下角的 ⓘ 可以查看到期日、備註與照片'] },
   { v: '2.3.0', date: '2026-11-14', items: ['設定新增「更新日誌」'] },
   { v: '2.2.0', date: '2026-11-10', items: ['新增卡號欄位的「導入圖片」：從圖片辨識條碼或 QR Code', '新增「掃描」：用相機掃描條碼或 QR Code 並自動填入', '掃描元件只在不支援內建辨識的瀏覽器才會載入，載入後可離線使用'] },
   { v: '2.1.0', date: '2026-11-10', items: ['新增 QR Code 顯示方式，可在每張卡片自行選擇一般條碼或 QR Code', '不再匯入舊版內建的三張範例卡片，已匯入的會自動清除一次'] },
@@ -290,7 +327,7 @@ let page = 0, activeTab = 'all', query = '';
 let editingId = null, selectedType = 'member', selectedColor = '#5dcaa5', colorTouched = false, selectedCode = 'code128';
 let formImgs = { front: '', back: '' };
 let detailId = null, revealed = false;
-let pendingImport = null;
+let pendingImport = null, pendingCarrier = '';
 let pinCfg = loadPinCfg();
 let hiddenAt = 0, fails = 0, lockedUntil = 0;
 let persisted = null, deferredInstall = null, wakeLock = null;
@@ -449,7 +486,7 @@ function renderExpiry() {
     return `<div class="card" data-act="open" data-id="${esc(c.id)}" style="--c:${esc(colorOf(c))}">
       <div class="card-icon">${t.icon}</div>
       <div class="card-info"><div class="card-name">${esc(c.name)}</div><div class="card-meta">${esc(c.expiry)} · ${daysText(ei.days)}</div></div>
-      <div style="color:${color};font-size:12px;font-weight:600;white-space:nowrap">${ei.text}</div>
+      <div style="color:${color};font-size:0.75rem;font-weight:600;white-space:nowrap">${ei.text}</div>
     </div>`;
   }).join('') : '<div class="empty">🔔 沒有設定到期日的卡片</div>';
 
@@ -470,12 +507,26 @@ async function renderSettings() {
   const last = Number(localStorage.getItem(LS.BACKUP) || 0);
   const lastTxt = last ? new Date(last).toLocaleString('zh-TW', { hour12: false }) : '尚未備份';
   const persistTxt = persisted === true ? '瀏覽器已承諾保留這份資料。' : persisted === false ? '瀏覽器可能在空間不足時清除資料，請定期備份。' : '';
+  const fs = getFontScale();
   $('settings').innerHTML = `
+    <div class="set-box">
+      <div class="set-title">字體大小：<span id="fs-val">${fs}%</span></div>
+      <div class="fs-row"><span style="font-size:.75rem" aria-hidden="true">A</span><input type="range" id="fs-range" min="90" max="150" step="5" value="${fs}" aria-label="字體大小"><span style="font-size:1.5rem" aria-hidden="true">A</span></div>
+      <div class="fs-preview">預覽：行動卡夾 7-11 會員卡 1234 5678</div>
+      <button class="btn-primary sm ghost" data-act="fsreset">還原預設大小</button>
+    </div>
     <div class="set-box">
       <div class="set-title">備份與還原</div>
       <div class="set-desc">上次備份：${esc(lastTxt)}<br>備份檔包含所有卡片與照片，請妥善保管。</div>
       <button class="btn-primary sm" data-act="backup">💾 備份（下載或分享）</button>
       <button class="btn-primary sm ghost" data-act="restore">📥 從備份檔還原</button>
+    </div>
+    <div class="set-box" id="carrier-box">
+      <div class="set-title">手機載具</div>
+      <div class="set-desc">設定後，開啟會員卡時可以同步顯示手機條碼（Code 39），結帳時一起出示。${loadCarrier() ? '<br>目前載具：' + esc(loadCarrier()) : ''}</div>
+      ${loadCarrier()
+        ? `<button class="btn-primary sm ghost" data-act="carriersheet">更改手機載具</button><button class="btn-primary sm danger" data-act="carrierremove">移除手機載具</button>`
+        : `<button class="btn-primary sm" data-act="carriersheet">建立手機載具</button>`}
     </div>
     <div class="set-box">
       <div class="set-title">PIN 鎖</div>
@@ -606,6 +657,48 @@ function openSheet(html) { $('sheet-body').innerHTML = html; $('sheet').classLis
 function closeSheet() { $('sheet').classList.remove('show'); }
 
 function openDetail(id) {
+  const c = byId(id); if (!c) return;
+  if (c.type === 'member' && c.number) openCardView(id); else openDetailSheet(id);
+}
+
+/* ───────── 會員卡檢視（條碼 + 手機載具）───────── */
+const loadCarrier = () => { const v = localStorage.getItem(LS.CARRIER) || ''; return CARRIER_RE.test(v) ? v : ''; };
+
+function openCardView(id) {
+  if (!byId(id)) return;
+  detailId = id; closeSheet(); renderCardView();
+  $('cardview').classList.add('show'); $('cardview').scrollTop = 0;
+  lockScreen();
+}
+function closeCardView() { $('cardview').classList.remove('show'); $('cardview').innerHTML = ''; unlockScreen(); }
+
+function renderCardView() {
+  const c = byId(detailId); if (!c) { closeCardView(); return; }
+  const t = typeOf(c), isQr = c.codeType === 'qr';
+  const svg = isQr ? qrSvg(c.number) : code128Svg(c.number.replace(/\s+/g, ''));
+  const showCarrier = localStorage.getItem(LS.SHOWCARRIER) === '1', carrier = loadCarrier();
+  const logo = c.imgFront
+    ? `<img class="cv-logo" src="${c.imgFront}" alt="">`
+    : `<div class="cv-logo" style="background:${esc(colorOf(c))}">${t.icon}</div>`;
+  let carrierHtml = '';
+  if (showCarrier) {
+    carrierHtml = carrier
+      ? `<div class="cv-card cv-carrier"><div class="cv-ctitle">手機載具條碼</div><div class="bc">${code39Svg(carrier.slice(0))}</div><div class="cv-num">${esc(carrier)}</div></div>`
+      : `<div class="cv-card cv-empty">尚未設定手機載具<br><button data-act="cvsettings">前往設定</button></div>`;
+  }
+  $('cardview').innerHTML = `<div class="cv-inner">
+    <div class="cv-toggle"><span>顯示手機條碼</span><button class="switch${showCarrier ? ' on' : ''}" data-act="togglecarrier" role="switch" aria-checked="${showCarrier}" aria-label="顯示手機條碼"></button></div>
+    <div class="cv-card">
+      <div class="cv-head">${logo}<div class="cv-name">${esc(c.name)}</div><button class="cv-edit" data-act="cvedit">編輯</button></div>
+      ${svg ? `<div class="${isQr ? 'qr' : 'bc'}">${svg}</div>` : '<div class="cv-empty">此卡號無法轉成' + (isQr ? ' QR Code' : '條碼') + '</div>'}
+      <div class="cv-num"${c.number.length > 24 ? ' style="font-size:0.9375rem;letter-spacing:0"' : ''}>${esc(c.number)}</div>
+    </div>
+    ${carrierHtml}
+    <div class="cv-bottom"><button class="cv-round small" data-act="cvdetail" aria-label="詳細資料">ⓘ</button><button class="cv-round" data-act="cvclose" aria-label="關閉">✕</button></div>
+  </div>`;
+}
+
+function openDetailSheet(id) {
   const c = byId(id); if (!c) return;
   detailId = id; revealed = false;
   const t = typeOf(c), ei = expInfo(c);
@@ -765,6 +858,18 @@ function qrSvg(text) {
   return `<svg viewBox="0 0 ${n + q * 2} ${n + q * 2}" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
+const C39 = {'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn'};
+function code39Svg(text) {
+  const t = '*' + text + '*'; let x = 10, bars = '';
+  for (let i = 0; i < t.length; i++) {
+    const p = C39[t[i]]; if (!p) return null;
+    for (let k = 0; k < 9; k++) { const w = p[k] === 'w' ? 3 : 1; if (k % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="100"/>`; x += w; }
+    x += 1;
+  }
+  x -= 1;
+  return `<svg viewBox="0 0 ${x + 10} 100" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000" role="img" aria-label="手機載具條碼">${bars}</svg>`;
+}
+
 async function lockScreen() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} }
 function unlockScreen() { try { wakeLock?.release(); } catch {} wakeLock = null; }
 
@@ -774,7 +879,7 @@ function showBarcode() {
   const svg = isQr ? qrSvg(c.number) : code128Svg(c.number.replace(/\s+/g, ''));
   if (!svg) { toast(isQr ? '內容太長，無法產生 QR Code' : '卡號含有無法轉成條碼的字元'); return; }
   $('viewer').className = 'viewer light show';
-  $('viewer').innerHTML = `<div class="bc-name">${esc(c.name)}</div><div class="${isQr ? 'qr' : 'bc'}">${svg}</div><div class="bc-num"${c.number.length > 40 ? ' style="font-size:13px;letter-spacing:0"' : ''}>${esc(c.number)}</div><div class="bc-hint">點一下任意處關閉 ｜ 格式：${isQr ? 'QR Code' : 'Code 128'}</div>`;
+  $('viewer').innerHTML = `<div class="bc-name">${esc(c.name)}</div><div class="${isQr ? 'qr' : 'bc'}">${svg}</div><div class="bc-num"${c.number.length > 40 ? ' style="font-size:0.8125rem;letter-spacing:0"' : ''}>${esc(c.number)}</div><div class="bc-hint">點一下任意處關閉 ｜ 格式：${isQr ? 'QR Code' : 'Code 128'}</div>`;
   lockScreen();
 }
 function showImage(side) {
@@ -789,7 +894,7 @@ function closeViewer() { $('viewer').classList.remove('show'); $('viewer').inner
 // 優先用瀏覽器內建的 BarcodeDetector（不需網路）；不支援時（例如 iPhone Safari）才載入 html5-qrcode。
 // 想完全自架：把 html5-qrcode.min.js 放在 index.html 同一個資料夾，就會優先使用它，不再連外部網址。
 const LIB_SOURCES = ['./html5-qrcode.min.js', 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'];
-let libPromise = null, scanStop = null, scanSession = 0;
+let libPromise = null, scanStop = null, scanSession = 0, scanCallback = null;
 const hasNative = () => 'BarcodeDetector' in window;
 
 function loadScript(src) {
@@ -811,6 +916,7 @@ function loadScanLib() {
 }
 
 function applyScan(text, fmt) {
+  if (scanCallback) { const cb = scanCallback; scanCallback = null; cb(text, fmt); return; }
   const f = String(fmt || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const useQr = f === 'qrcode' || /[^\x20-\x7e]/.test(text);   // 含中文等字元的只能用 QR 呈現
   $('f-number').value = text.slice(0, 500);
@@ -917,12 +1023,54 @@ async function importImage(file) {
 }
 $('f-import').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importImage(f); });
 
+/* ───────── 字體大小 ───────── */
+const FS_KEY = 'wallet_font_scale';
+const getFontScale = () => { const v = Number(localStorage.getItem(FS_KEY)); return v >= 90 && v <= 150 ? v : 100; };
+function setFontScale(v) {
+  v = Math.min(150, Math.max(90, Math.round(v)));
+  document.documentElement.style.fontSize = (16 * v / 100) + 'px';
+  try { localStorage.setItem(FS_KEY, String(v)); } catch {}
+  if ($('fs-val')) $('fs-val').textContent = v + '%';
+  if ($('fs-range')) $('fs-range').value = v;
+}
+document.addEventListener('input', e => { if (e.target.id === 'fs-range') setFontScale(Number(e.target.value)); });
+
+/* ───────── 手機載具設定 ───────── */
+function openCarrierSheet() {
+  const cur = loadCarrier();
+  openSheet(`<div class="modal-title">${cur ? '更改手機載具' : '建立手機載具'}</div>
+    <div class="form-group">
+      <label class="form-label" for="carrier-input">手機條碼</label>
+      <input class="form-input" id="carrier-input" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="/ABC+123" value="${esc(cur)}">
+      <div class="set-desc">格式為「/」加 7 碼，可用數字、大寫英文與 + - .</div>
+      <div class="scan-row"><button type="button" class="chip" data-act="carrierimport">🖼️ 導入圖片</button><button type="button" class="chip" data-act="carrierscan">📷 掃描</button></div>
+    </div>
+    <button class="btn-primary" data-act="savecarrier">儲存</button>
+    <button class="btn-primary ghost" data-act="closesheet">取消</button>`);
+  setTimeout(() => $('carrier-input') && $('carrier-input').focus(), 80);
+}
+function carrierFill(text) {
+  const v = String(text).trim().toUpperCase();
+  const el = $('carrier-input'); if (el) el.value = v.slice(0, 8);
+  toast(CARRIER_RE.test(v) ? '已讀取手機條碼' : '已填入，但格式看起來不是手機條碼（應為「/」加 7 碼）', 3000);
+}
+function saveCarrier() {
+  const v = $('carrier-input').value.trim().toUpperCase();
+  if (!CARRIER_RE.test(v)) { toast('格式不正確：需要「/」加 7 碼英數字'); return; }
+  localStorage.setItem(LS.CARRIER, v); closeSheet(); renderSettings(); toast('已儲存手機載具');
+}
+function removeCarrier() {
+  if (!confirm('確定移除手機載具？')) return;
+  localStorage.removeItem(LS.CARRIER); renderSettings(); toast('已移除手機載具');
+}
+document.addEventListener('input', e => { if (e.target.id === 'carrier-input') e.target.value = e.target.value.toUpperCase(); });
+
 /* ───────── 備份與還原 ───────── */
 function markBackup() { localStorage.setItem(LS.BACKUP, String(Date.now())); renderBanner(); if (page === 3) renderSettings(); }
 
 async function backup() {
   if (!cards.length) { toast('目前沒有卡片可備份'); return; }
-  const payload = { app: 'mobile-wallet', version: 2, exportedAt: new Date().toISOString(), cards };
+  const payload = { app: 'mobile-wallet', version: 2, exportedAt: new Date().toISOString(), cards, carrier: loadCarrier() };
   const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
   const name = `wallet_backup_${localDate()}.json`;
   try {
@@ -950,8 +1098,8 @@ $('restore-file').addEventListener('change', e => {
       if (!Array.isArray(arr)) throw new Error('bad');
       const list = arr.map(sanitize).filter(Boolean);
       if (!list.length) { toast('備份檔裡沒有可用的卡片'); return; }
-      pendingImport = list;
-      openSheet(`<div class="modal-title">還原 ${list.length} 張卡片</div>
+      pendingImport = list; pendingCarrier = (!Array.isArray(j) && CARRIER_RE.test(j.carrier || '')) ? j.carrier : '';
+      openSheet(`<div class="modal-title">還原 ${list.length} 張卡片${pendingCarrier ? '與手機載具' : ''}</div>
         <div class="set-desc" style="margin-bottom:12px">目前裝置上有 ${cards.length} 張卡片。要怎麼處理？</div>
         <button class="btn-primary" data-act="restore-merge">合併（相同卡片以備份檔為準）</button>
         <button class="btn-primary danger" data-act="restore-replace">取代全部（先清空現有卡片）</button>
@@ -967,7 +1115,8 @@ async function doRestore(mode) {
   if (mode === 'replace') next = pendingImport;
   else { const m = new Map(cards.map(c => [c.id, c])); pendingImport.forEach(c => m.set(c.id, c)); next = [...m.values()]; }
   try { await dbReplaceAll(next); } catch (e) { console.error(e); toast('還原失敗，可能是裝置空間不足'); return; }
-  cards = next; pendingImport = null;
+  if (pendingCarrier && (mode === 'replace' || !loadCarrier())) localStorage.setItem(LS.CARRIER, pendingCarrier);
+  cards = next; pendingImport = null; pendingCarrier = '';
   closeSheet(); render(); toast(`已還原，目前共 ${cards.length} 張`);
 }
 
@@ -1056,8 +1205,19 @@ document.addEventListener('click', e => {
     case 'cat': activeTab = key; switchPage(0); renderTabs(); renderList(); break;
     case 'type': selectedType = key; if (!colorTouched) selectedColor = typeOf({ type: key }).color; renderForm(); break;
     case 'code': selectedCode = key; renderForm(); break;
-    case 'importimg': $('f-import').click(); break;
-    case 'scan': startScan(); break;
+    case 'importimg': scanCallback = null; $('f-import').click(); break;
+    case 'scan': scanCallback = null; startScan(); break;
+    case 'carrierimport': scanCallback = carrierFill; $('f-import').click(); break;
+    case 'carrierscan': scanCallback = carrierFill; startScan(); break;
+    case 'fsreset': setFontScale(100); break;
+    case 'carriersheet': openCarrierSheet(); break;
+    case 'savecarrier': saveCarrier(); break;
+    case 'carrierremove': removeCarrier(); break;
+    case 'togglecarrier': localStorage.setItem(LS.SHOWCARRIER, localStorage.getItem(LS.SHOWCARRIER) === '1' ? '0' : '1'); renderCardView(); break;
+    case 'cvclose': closeCardView(); break;
+    case 'cvedit': { const cid = detailId; closeCardView(); openForm(cid); break; }
+    case 'cvdetail': { const cid = detailId; closeCardView(); openDetailSheet(cid); break; }
+    case 'cvsettings': closeCardView(); switchPage(3); setTimeout(() => { const b = $('carrier-box'); if (b) b.scrollIntoView({ block: 'center' }); }, 50); break;
     case 'scanstop': closeScanner(); break;
     case 'color': selectedColor = key; colorTouched = true; renderForm(); break;
     case 'pickimg': $('f-img-' + key).click(); break;
@@ -1086,6 +1246,7 @@ $('search').addEventListener('input', e => { query = e.target.value; renderList(
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('scanner').classList.contains('show')) closeScanner();
+  else if ($('cardview').classList.contains('show')) closeCardView();
   else if ($('viewer').classList.contains('show')) closeViewer();
   else if ($('sheet').classList.contains('show')) closeSheet();
   else if ($('modal').classList.contains('show')) closeModal();
